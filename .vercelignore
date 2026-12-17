@@ -1,0 +1,9 @@
+node_modules
+target
+**/.next
+**/dist
+**/.env.local
+.stellar
+.vercel
+*.out
+contracts

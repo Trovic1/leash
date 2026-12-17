@@ -1,0 +1,18 @@
+{
+  "name": "leash",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Give your AI a wallet. Keep the leash. Soroban vault + agent SDK + MCP server + owner dashboard.",
+  "workspaces": [
+    "packages/leash-sdk",
+    "packages/leash-mcp",
+    "apps/dashboard"
+  ],
+  "scripts": {
+    "build": "npm run build -w leash-sdk && npm run build -w leash-mcp",
+    "test": "npm test -w leash-sdk",
+    "dashboard": "npm run dev -w dashboard",
+    "demo": "node scripts/demo.mjs",
+    "mcp": "node packages/leash-mcp/dist/index.js"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+target/
+!target/.keep
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.stellar/
+test_snapshots/
+.vercel
+
+.vercel
+.env*
+.taste-skill/
+.claude/
+!.env.example

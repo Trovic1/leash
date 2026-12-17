@@ -1,0 +1,21 @@
+{
+  "name": "leash-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets any MCP agent pay through a Leash vault",
+  "type": "module",
+  "bin": { "leash-mcp": "dist/index.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "leash-sdk": "0.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
