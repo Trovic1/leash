@@ -7,7 +7,7 @@
 [![Soroban SDK](https://img.shields.io/badge/soroban--sdk-30-0a0a0a)](https://crates.io/crates/soroban-sdk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0a0a0a)](LICENSE)
 
-**Live site (testnet):** https://leash-blond.vercel.app · **Dashboard:** https://leash-blond.vercel.app/app
+**Live site (testnet):** https://leash-blond.vercel.app · **Dashboard:** https://leash-blond.vercel.app/app · **Code:** https://github.com/Trovic1/leash
 
 Leash is a Stellar smart wallet for an AI agent. A Soroban contract holds the money and enforces the rules, so no persuasion, prompt injection or hallucination can move funds outside them. The agent pays on its own inside the rules; everything else waits for the owner.
 

@@ -220,7 +220,9 @@ export default function Dashboard() {
         <a className="badge" href="https://stellar.org" target="_blank" rel="noreferrer">
           <span className="badge-text">Built on Stellar · Soroban</span>
         </a>
-        <span className="muted small">Testnet. Test XLM has no value.</span>
+        <span className="muted small">
+          <a href="https://github.com/Trovic1/leash" target="_blank" rel="noreferrer">Source on GitHub</a> · Testnet. Test XLM has no value.
+        </span>
       </footer>
     </div>
   );

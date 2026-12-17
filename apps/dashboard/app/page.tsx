@@ -53,6 +53,7 @@ export default function Home() {
           <a href="#rules">Rules</a>
           <a href="#agents">For agents</a>
           <a href="#testnet">Testnet</a>
+          <a href="https://github.com/Trovic1/leash" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
         <Link href="/app" className="btn primary" data-magnet>
           Open dashboard
@@ -186,7 +187,9 @@ export default function Home() {
           <a className="badge" href="https://stellar.org" target="_blank" rel="noreferrer">
             <span className="badge-text">Built on Stellar · Soroban</span>
           </a>
-          <span className="muted small">MIT licensed · Testnet only, test XLM has no value</span>
+          <span className="muted small">
+            <a href="https://github.com/Trovic1/leash" target="_blank" rel="noreferrer">Source on GitHub</a> · MIT licensed · Testnet only, test XLM has no value
+          </span>
           <Link href="/app" className="more">
             Open dashboard <span className="arrow">→</span>
           </Link>
