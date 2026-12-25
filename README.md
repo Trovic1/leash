@@ -13,9 +13,9 @@ Leash is a Stellar smart wallet for an AI agent. A Soroban contract holds the mo
 
 Built for Stellar Hacks: Full Orbit.
 
-[![Watch the 72-second Leash demo](docs/demo-video.jpg)](docs/leash-demo.mp4)
+[![Watch the 72-second Leash demo](docs/demo-video.jpg)](https://cdn.jsdelivr.net/gh/Trovic1/leash@4fbd2ab/docs/leash-demo.mp4)
 
-72 seconds, with sound. It is an animated rebuild of the real testnet run on 18 Dec 2026, not a screen recording. The transactions are linked under [Testnet deployment](#testnet-deployment).
+72 seconds, with sound ([video file](docs/leash-demo.mp4)). It is an animated rebuild of the real testnet run on 18 Dec 2026, not a screen recording. The transactions are linked under [Testnet deployment](#testnet-deployment).
 
 ![The Leash landing page, showing the demo vault read live from testnet](docs/landing.png)
 
