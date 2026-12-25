@@ -115,20 +115,21 @@ export class LeashClient {
   }
 
   /**
-   * Diary entries from contract events since `startLedger` (RPC keeps about
-   * 7 days of events). Pass the `cursor` back to fetch only newer ones.
+   * Diary entries from contract events since `startLedger`, or everything the
+   * RPC still keeps (about 7 days) when it's left out. Pass the `cursor` back to fetch only newer ones.
    */
   async diary(startLedger?: number, cursor?: string): Promise<{ events: DiaryEvent[]; cursor?: string }> {
     let start = startLedger;
     if (!cursor && !start) {
-      const latest = await this.server.getLatestLedger();
-      start = Math.max(1, latest.sequence - 17_000); // ~1 day of ledgers
+      const health = await this.server.getHealth();
+      // A small margin, so the oldest ledger isn't dropped before the call lands.
+      start = health.oldestLedger + 20;
     }
     // RPC scans a limited ledger window per call, so a page can come back
     // empty with a cursor. Follow the cursor until it reaches the latest ledger.
     const events: DiaryEvent[] = [];
     let next = cursor;
-    for (let page = 0; page < 10 && events.length < 200; page++) {
+    for (let page = 0; page < 30 && events.length < 200; page++) {
       const res = await this.server.getEvents({
         ...(next ? { cursor: next } : { startLedger: start! }),
         filters: [{ type: "contract", contractIds: [this.contractId] }],

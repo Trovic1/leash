@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AttackStory, CopyBlock, HeroLight, HeroTitle, LiveVault } from "@/components/landing";
+import { FootMark } from "@/components/FootMark";
 import { Reveals } from "@/components/motion";
 import { DEMO_RUN, DEMO_VAULT, EXPLORER, FACTORY } from "@/lib/config";
 
@@ -182,7 +183,7 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <p className="foot-mark">Leash</p>
+        <FootMark />
         <div className="foot-row">
           <a className="badge" href="https://stellar.org" target="_blank" rel="noreferrer">
             <span className="badge-text">Built on Stellar · Soroban</span>

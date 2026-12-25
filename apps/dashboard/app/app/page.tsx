@@ -15,7 +15,7 @@ import {
   xlmToStroops,
 } from "leash-sdk";
 import { connectWallet, signWithWallet } from "@/lib/wallet";
-import { DEMO_VAULT, EXPLORER, FACTORY, RPC, errText, isContractId, short } from "@/lib/config";
+import { DEMO_VAULT, EXPLORER, FACTORY, RPC, errText, isContractId, short, when } from "@/lib/config";
 import { useVault } from "@/lib/useVault";
 import { VaultCard, VaultCardSkeleton } from "@/components/VaultCard";
 import { Reveals, SuccessCheck, SwapText, Tilt, useToast } from "@/components/motion";
@@ -191,14 +191,14 @@ export default function Dashboard() {
                   <span className="muted small">Every payment, with the agent's reason</span>
                 </div>
                 {v.diary.length === 0 ? (
-                  <p className="muted">Nothing in the last day.</p>
+                  <p className="muted">{v.diaryLoading ? <span className="shimmer">Reading the diary…</span> : "Nothing in the last 7 days."}</p>
                 ) : (
                   <ol className="diary">
                     {v.diary.slice(0, 12).map((d) => (
                       <li key={`${d.txHash}-${d.entry.type}-${describe(d.entry)}`} className={`ev ${d.entry.type}`}>
                         <span className="ev-text">{describe(d.entry)}</span>
                         <a className="more ev-time" href={`${EXPLORER}/tx/${d.txHash}`} target="_blank" rel="noreferrer">
-                          {d.at.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })} <span className="arrow">→</span>
+                          {when(d.at)} <span className="arrow">→</span>
                         </a>
                       </li>
                     ))}
@@ -337,10 +337,17 @@ function HeldSlips({
   act: (label: string, a: OwnerAction) => Promise<string | undefined>;
 }) {
   const [done, setDone] = useState<Record<string, "approved" | "denied">>({});
+  // A decided slip leaves the vault's list at once; keep it here until its stamp has shown.
+  const [kept, setKept] = useState<HeldRequest[]>([]);
+  const drop = (id: bigint) => setKept((k) => k.filter((x) => x.id !== id));
+  const slips = [...pending, ...kept.filter((k) => !pending.some((p) => p.id === k.id))].sort((a, b) => Number(a.id - b.id));
   const decide = async (r: HeldRequest, method: "approve" | "deny") => {
     const label = `${method === "approve" ? "Approve" : "Deny"} #${r.id}`;
+    setKept((k) => [...k, r]);
     const hash = await act(label, { method, id: r.id });
-    if (hash) setDone((d) => ({ ...d, [r.id.toString()]: method === "approve" ? "approved" : "denied" }));
+    if (!hash) return drop(r.id);
+    setDone((d) => ({ ...d, [r.id.toString()]: method === "approve" ? "approved" : "denied" }));
+    setTimeout(() => drop(r.id), 1600);
   };
   return (
     <section className="panel" data-reveal>
@@ -348,17 +355,17 @@ function HeldSlips({
         <h2>Waiting for you</h2>
         <span className="muted small num">{pending.length} held</span>
       </div>
-      {pending.length === 0 ? (
+      {slips.length === 0 ? (
         <p className="muted">Nothing waiting. Payments outside the rules land here for you to approve or deny.</p>
       ) : (
         <div className="slips">
-          {pending.map((r) => {
+          {slips.map((r) => {
             const d = done[r.id.toString()];
             return (
               <Tilt key={r.id.toString()} className={`slip ${d ? `done ${d}` : ""}`}>
                 <div className="slip-main">
                   <p className="slip-amount num">
-                    {stroopsToXlm(r.amount)} <span className="unit">XLM</span>
+                    {Number(stroopsToXlm(r.amount)).toLocaleString("en-US", { maximumFractionDigits: 7 })} <span className="unit">XLM</span>
                   </p>
                   <p className="slip-to">
                     to <span className="num">{short(r.to)}</span> · <span className={r.holdReason === HoldReason.UnknownPayee ? "bad" : ""}>{HOLD_LABEL[r.holdReason]}</span>

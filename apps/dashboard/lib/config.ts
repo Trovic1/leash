@@ -6,6 +6,12 @@ export const DEMO_VAULT = process.env.NEXT_PUBLIC_LEASH_CONTRACT_ID || "";
 export const EXPLORER = "https://stellar.expert/explorer/testnet";
 
 export const short = (a: string) => (a ? `${a.slice(0, 4)}…${a.slice(-4)}` : "");
+/** "12:12 AM" today, "18 Dec, 12:12 AM" on any other day. */
+export const when = (d: Date) => {
+  const time = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === new Date().toDateString()) return time;
+  return `${d.toLocaleDateString(undefined, { day: "numeric", month: "short" })}, ${time}`;
+};
 export const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export const isContractId = (s: string) => /^C[A-Z2-7]{55}$/.test(s);
 

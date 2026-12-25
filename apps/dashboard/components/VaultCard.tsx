@@ -3,17 +3,22 @@ import { ReactNode } from "react";
 import { DiaryEvent, VaultStatus, stroopsToXlm } from "leash-sdk";
 import { CountUp } from "./motion";
 import { LeashLine } from "./LeashLine";
+import { when } from "@/lib/config";
 
 const xlm = (n: bigint) => Number(stroopsToXlm(n));
 
+/** The latest freeze in the diary (newest first), and who did it. */
+function lastFreeze(diary: DiaryEvent[]) {
+  for (const d of diary) if (d.entry.type === "frozen") return { at: d.at, byOwner: d.entry.byOwner };
+}
+
 /** The one line under the title: today's finding, in plain words. */
 export function finding(s: VaultStatus, diary: DiaryEvent[]): string {
-  const time = (d: Date) => d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   if (s.frozen) {
-    const ev = diary.find((d) => d.entry.type === "frozen");
-    const byOwner = ev?.entry.type === "frozen" && ev.entry.byOwner;
-    if (byOwner) return `You froze it${ev ? ` at ${time(ev.at)}` : ""}. The agent can't pay until you unfreeze it.`;
-    return `${s.strikesToday || 3} tries to an unknown address. Frozen${ev ? ` at ${time(ev.at)}` : ""}.`;
+    const ev = lastFreeze(diary);
+    if (!ev) return "Frozen. The agent can't pay until the owner unfreezes it.";
+    if (ev.byOwner) return `Frozen by the owner, ${when(ev.at)}. The agent can't pay.`;
+    return `3 tries to an unknown address. Frozen ${when(ev.at)}.`;
   }
   const n = s.pending.length;
   if (n) return `${n} payment${n > 1 ? "s" : ""} wait${n > 1 ? "" : "s"} for you.`;
@@ -35,6 +40,9 @@ export function VaultCard({
   const spent = xlm(status.spentToday);
   const cap = xlm(status.dailyCap);
   const perTx = xlm(status.perTxCap);
+  // The contract clears strikes at midnight UTC, but a tripped vault stays frozen.
+  const tripped = status.frozen && lastFreeze(diary)?.byOwner === false;
+  const strikes = tripped ? 3 : status.strikesToday;
   const pct = cap > 0 ? Math.min(1, spent / cap) : 0;
   return (
     <section className={`vault-card ${status.frozen ? "frozen" : ""} ${compact ? "compact" : ""}`} data-ui>
@@ -51,7 +59,7 @@ export function VaultCard({
 
       <LeashLine
         frozen={status.frozen}
-        strikes={status.strikesToday}
+        strikes={strikes}
         label={status.frozen ? "The leash is locked" : `The leash is slack, ${status.strikesToday} of 3 strikes`}
       />
 
@@ -69,7 +77,7 @@ export function VaultCard({
         <div className="spend-meta">
           <span>{perTx.toLocaleString("en-US")} XLM max per payment</span>
           <span>
-            Strikes <b className={status.strikesToday ? "bad" : ""}>{status.strikesToday} of 3</b>
+            Strikes <b className={strikes ? "bad" : ""}>{strikes} of 3</b>
           </span>
         </div>
       </div>

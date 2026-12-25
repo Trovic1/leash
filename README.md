@@ -17,6 +17,8 @@ Built for Stellar Hacks: Full Orbit.
 
 ![The owner dashboard: the frozen demo vault, three held attack payments and the rules](docs/dashboard.png)
 
+<img src="docs/dashboard-phone.png" alt="The dashboard on a phone" width="300">
+
 ## Who it's for
 
 People and teams who let an AI agent spend money: a research agent that pays per call for data or API access, a shopping agent that pays known shops on its own, or a team running many agents, each with its own budget. They want the agent to work without asking every time, and a hard stop when it goes wrong. Leash gives the agent a key that can only pay inside the rules, and gives the owner the inbox, the kill switch and the diary.
@@ -146,7 +148,8 @@ The agent key can sign `pay` and nothing else on the vault.
 ## What is finished and what is not
 
 - **Done and tested:** the vault and factory contracts (36 Rust tests), the SDK (11 tests), the MCP server build, the testnet deployment and the scripted demo below, and the live landing page and dashboard reading the vault.
-- **Not yet tested end to end:** the dashboard's owner actions (approve, deny, freeze, unfreeze, caps, payees, create a leash) signed through the Varial wallet. They build the same contract calls the demo script sends, but have not been clicked through with a real wallet signature yet.
+- **Tested on testnet through the dashboard (25 Dec 2026):** creating a leash, adding and removing a payee, changing caps, approving, denying, freezing and unfreezing. A test script clicked each button and signed with a throwaway key in place of the wallet extension, while the agent paid through the MCP server.
+- **Not yet tested:** the same clicks with the Varial extension itself.
 - **Testnet only.** The contracts are not audited; do not put real funds in them.
 
 ## Testnet deployment

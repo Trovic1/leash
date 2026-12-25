@@ -116,7 +116,7 @@ export function SwapText({ text }: { text: string }) {
   return (
     <span className="swap" aria-live="polite">
       {items.map((it, i) => (
-        <span key={it.key} className={items.length > 1 && i === 0 ? "swap-out" : items.length > 1 ? "swap-in" : ""}>
+        <span key={it.key} aria-hidden={items.length > 1 && i === 0 ? true : undefined} className={items.length > 1 && i === 0 ? "swap-out" : items.length > 1 ? "swap-in" : ""}>
           {it.text}
         </span>
       ))}
