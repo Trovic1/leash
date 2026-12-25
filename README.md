@@ -126,7 +126,7 @@ npm run dashboard                 # http://localhost:3000 (landing), /app (dashb
 
 On Windows, `stellar contract build --out-dir target/wasm32v1-none/release` fails with "being used by another process", because the CLI copies the Wasm onto itself. Build to another folder (`--out-dir target/stellar-out`) and copy the two `.wasm` files into `target/wasm32v1-none/release`.
 
-To use the dashboard as the owner, import the `leash-owner` secret (`stellar keys show leash-owner`) into Varial (formerly Freighter) on Testnet, or create a new leash from the dashboard with your own Varial address. Switch Varial to Test Net before you connect: it keeps a separate connection for each network, and Confirm stays greyed out if you connected on Main Net.
+To use the dashboard as the owner, import the `leash-owner` secret (`stellar keys show leash-owner`) into Varial (formerly Freighter) on Testnet, or create a new leash from the dashboard with your own Varial address. Switch Varial to Test Net first (Settings, then Network); the dashboard tells you if it is on another network.
 
 ### Claude Desktop
 
