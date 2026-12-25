@@ -126,7 +126,7 @@ npm run dashboard                 # http://localhost:3000 (landing), /app (dashb
 
 On Windows, `stellar contract build --out-dir target/wasm32v1-none/release` fails with "being used by another process", because the CLI copies the Wasm onto itself. Build to another folder (`--out-dir target/stellar-out`) and copy the two `.wasm` files into `target/wasm32v1-none/release`.
 
-To use the dashboard as the owner, import the `leash-owner` secret (`stellar keys show leash-owner`) into Varial (formerly Freighter) on Testnet, or create a new leash from the dashboard with your own Varial address.
+To use the dashboard as the owner, import the `leash-owner` secret (`stellar keys show leash-owner`) into Varial (formerly Freighter) on Testnet, or create a new leash from the dashboard with your own Varial address. Switch Varial to Test Net before you connect: it keeps a separate connection for each network, and Confirm stays greyed out if you connected on Main Net.
 
 ### Claude Desktop
 
@@ -153,7 +153,7 @@ The agent key can sign `pay` and nothing else on the vault.
 
 - **Done and tested:** the vault and factory contracts (36 Rust tests), the SDK (11 tests), the MCP server build, the testnet deployment and the scripted demo below, and the live landing page and dashboard reading the vault.
 - **Tested on testnet through the dashboard (25 Dec 2026):** creating a leash, adding and removing a payee, changing caps, approving, denying, freezing and unfreezing. A test script clicked each button and signed with a throwaway key in place of the wallet extension, while the agent paid through the MCP server.
-- **Not yet tested:** the same clicks with the Varial extension itself.
+- **Tested with the Varial extension on the live site (25 Dec 2026 UTC):** connecting, [creating a leash](https://stellar.expert/explorer/testnet/tx/fb681d76d3f69f74c4e792353e2f2e227f2b4d0c9b24252317997860a5befaa4) and [freezing it](https://stellar.expert/explorer/testnet/tx/484c5d948b2bdac9bf876e43a2745392a41bc2da0d7c3b5a26058c9a14a9c8f5). The other owner actions have only been signed by the test script.
 - **Testnet only.** The contracts are not audited; do not put real funds in them.
 
 ## Testnet deployment
